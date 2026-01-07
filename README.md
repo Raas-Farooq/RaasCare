@@ -7,6 +7,35 @@ Raas-Care is a modern healthcare management platform designed to simplify the ap
 It supports **role-based access**, **automatic slot generation**, **patient management**, and **real-time healthcare analytics**.
 
 ---
+## Development Timeline
+
+**Started:** June 2025  
+**Launched:** December 2025
+
+This project represents a comprehensive learning journey 
+in full-stack development. The timeline includes:
+
+- Planning and architecture design (2 weeks)
+- Core feature development (12 weeks)
+- Production deployment and optimization (4 weeks)
+- Ongoing maintenance and feature additions (current)
+
+**Key learnings:**
+- RBAC System and Protected Routes
+- Responsive user-interface with React, TS
+- Jwt authentication & schema design for RBAC systems
+- Automated slot lifecycle management with cron
+- Handling concurrent booking conflicts
+- Database indexing and query optimization
+- Production deployment and monitoring
+
+**Recent updates:**
+- Enhanced error handling (Jan 2026)
+- Performance optimizations (Jan 2026)
+- Mobile responsive improvements (Jan 2026)
+
+
+
 ## Live Demo
 **App Link**: https://raas-care.vercel.app
 
