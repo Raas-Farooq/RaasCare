@@ -1,5 +1,6 @@
 import mongoose from "mongoose"
 import updateDoctorSlots from "../Controller/slotsDeleteAndUpdate.js";
+import archiveOldSlots from "../Controller/slotsDeleteAndUpdate.js";
 
 
 async function ConnectingToDatabase(){
@@ -15,7 +16,7 @@ async function ConnectingToDatabase(){
         serverSelectionTimeoutMS:30000
      })
     console.log("MongoDB connected successfully");
-
+    // archiveOldSlots();
     mongoose.connection.on("error", (err) => {
       console.error("MongoDB runtime error:", err);
     });

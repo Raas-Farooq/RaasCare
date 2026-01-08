@@ -53,6 +53,9 @@ function Home() {
           </h1>
           <HeroVideo />
           <DemoCredentials />
+          <div>
+            
+          </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl mt-5 font-bold text-gray-800">
             Book your Appointment
           </h1>
@@ -284,3 +287,5 @@ export default Home
 // git push -u origin feature/patientProfile
 // Search “Lahore developer meetup” or “React Lahore” — filter by Events.
 
+
+// as a beginner i'm confused with all of these terms? orchestrator of systems,problem solving, system / architecture design, debugging and error Handling, Integration and maintenance, critical Thinking

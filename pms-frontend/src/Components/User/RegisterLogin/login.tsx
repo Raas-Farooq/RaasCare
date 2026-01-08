@@ -2,28 +2,19 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import axios from "axios"
 import { useForm } from "react-hook-form"
 import { useLocation, useNavigate } from "react-router-dom"
-import { z } from "zod"
 import { useAuth } from "../../../context/appContext"
 import { useState } from "react"
 import { FaEye, FaEyeSlash } from "react-icons/fa"
-import HandleAxiosError from "../../../utils/handleAxiosError"
-import { ArrowRight, ShieldCheck, Stethoscope } from "lucide-react"
+import HandleAxiosError from "../../../utils/handleAxiosError";
 import { errorToast, successToast } from "../../../utils/toastStyle"
 import { toast } from "sonner"
+import DemoLogin from "../../../utils/demoLogin"
+import { LoginSchema, type LoginSubmitProps} from "../../../utils/globalTypes"
 
 
-const loginSchema = z.object({
-    email: z.string()
-        .email('You should enter a valid Email'),
-    password: z.string()
-        .min(6, "password must contains atleast 8 characters")
-    // .regex(/[0-9]/,'Password should contains atleast one number')
-    // .regex(/[A-Z]/, 'Password should contains atleast one UpperCase letter')
-    // .regex(/[!@#$%&*]/, 'Password should contains atleast one Special Case Letter')
-})
 
 const backend_url = import.meta.env.VITE_BACKEND_URL;
-type SubmitProps = z.infer<typeof loginSchema>
+
 const Login = () => {
     const { login } = useAuth()
     const navigate = useNavigate();
@@ -32,10 +23,10 @@ const Login = () => {
     // const [patientRecordId, setPatientRecordId] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
-        resolver: zodResolver(loginSchema)
+        resolver: zodResolver(LoginSchema)
     })
     let toastId: string | number | undefined;
-    const submitResult = async (data: SubmitProps) => {
+    const submitResult = async (data: LoginSubmitProps) => {
         toastId = toast.loading('Signing In..');
         try {
             const response = await axios.post(`${backend_url}/pms/loginUser`,
@@ -81,22 +72,7 @@ const Login = () => {
     return (
         <main className="min-h-screen bg-gray-50 flex flex-col justify-center items-center p-4">
             <h1 className="text-2xl md:text-3xl text-purple-700 text-center font-bold mb-6"> Login Here</h1>
-            <div>
-                <p className="text-yellow-600"> One Click Demo Login For Visitors</p>
-                <div className="flex justify-between gap-5 my-4">
-                    <button
-                        onClick={() => submitResult({ email: "raas@gmail.com", password: 'raas$0022' })}
-                        className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg shadow-md transition"
-                    >
-                        Login as Admin <ArrowRight size={15} />
-                        <ShieldCheck />
-                    </button>
-                    <button
-                        onClick={() => submitResult({ email: "ijaz@gmail.com", password: 'ijazHassan' })}
-                        className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg px-3 py-1 
-                " >Login as Doctor <ArrowRight size={15} /> <Stethoscope /></button>
-                </div>
-            </div>
+            <DemoLogin submitResult={submitResult} />
             <section className="shadow-xl bg-white rounded-lg w-full max-w-md p-8 sm:p-12">
                 <form className="flex flex-col gap-6" onSubmit={handleSubmit(submitResult)}>
                     <label htmlFor="email"

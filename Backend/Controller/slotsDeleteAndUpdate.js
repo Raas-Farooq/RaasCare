@@ -41,12 +41,34 @@ async function removeDuplicates() {
 
   console.log(`duplication process finished by removing ${delCount} files`);
 }
+const archiveOldSlots = async() => {
+  const allDoctors = await Doctor.find({});
+  const doctorIds = allDoctors.map(doctor => doctor._id);
+ 
 
+  try{
+    await AvailableSlots.updateMany({
+      "slotDate.startDate":{$gt:new Date()},
+      isArchived:true,
+      status:'completed'
+    }, {
+      $set:{
+        isArchived:false,
+        status:'available'
+      }
+    })
+
+  }catch(err){
+    console.error(
+      "error while updating the status of Slots: ", err
+    )
+  }
+} 
 const updateDoctorSlots = async () => {
 
   const days = ["Mon", "Tue", "Wed", "Thu"];
   const newSlots = [
-    '03:00-03:30 AM',
+    '03:00-03:30 PM',
     '03:30-04:00 PM',
     '04:00-04:30 PM',
     '04:30-05:00 PM',
@@ -61,16 +83,16 @@ const updateDoctorSlots = async () => {
      slots:newSlots
     }
   ))
-
-  console.log("New Slots; ", newAvailableDays);
+  
+  // console.log("New Slots; ", newAvailableDays);
   try {
     const updateSlots = await Doctor.updateMany(
       {
         
       },
       {
-        $unset: {
-          AvailableDays:""
+        $set: {
+          availableDays:newAvailableDays
         }
       }
     )
@@ -91,5 +113,8 @@ const updateDoctorSlots = async () => {
   }
 }
 
-export default updateDoctorSlots
+// export default updateDoctorSlots
+export default archiveOldSlots
 // export default removeDuplicates
+
+//  and situation in our schools and colleges, these children minds needs   

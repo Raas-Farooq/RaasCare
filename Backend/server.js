@@ -23,7 +23,7 @@ config()
 const app = express();
 
 
-const allowedOrigins = ['http://localhost:5172', 'http://localhost:5173', 'http://localhost:5174', 'https://raas-care.vercel.app', 'http://172.17.117.48:5173', 'http://172.17.117.48:5174'];
+const allowedOrigins = ['http://localhost:5172', 'http://localhost:5173', 'http://localhost:5174', 'http://10.59.221.48:5173', 'https://raas-care.vercel.app', 'http://172.17.117.48:5173', 'http://172.17.117.48:5174'];
 const corsAuthen = {
     origin:function(requestOrigin , callback){
         if(!requestOrigin) return callback(null, true)
@@ -41,7 +41,7 @@ const corsAuthen = {
 
 app.use(cors(corsAuthen));
 // app.options("*", cors(corsAuthen));
-// app.options(/.*/, cors(corsAuthen));
+app.options(/.*/, cors(corsAuthen));
 
 app.set('trust proxy', 1)
 app.use(helmet());
@@ -90,12 +90,7 @@ async function startServer(){
             console.log("environment", process.env.NODE_ENV );
         });
     
-
-        server.on('error', (err) =>{
-            console.error("Error while connecting to Port ", err);
-            process.exit(1)
-        })
-    // (async () => {
+//     (async () => {
 //     console.log('⚙️ Running slot generator at startup...');
 //     try{
 //         await generateAllSlotsStartUp();
@@ -121,10 +116,6 @@ schedule('0 0 * * *', async() => {
     }
 })
 
-// setInterval(runDailySlotMaintenance, 24 * 60 * 60 * 1000);
-
-// Run immediately on startup (with delay to let DB connect)
-// setTimeout(runDailySlotMaintenance, 10000);
 
 
 app.use(errorHandler);
@@ -137,8 +128,3 @@ app.use((err,req,res,next) => {
         message: err.message || 'Internal server error'
     })
 })
-
-// await removeDuplicatess();
-
-
-

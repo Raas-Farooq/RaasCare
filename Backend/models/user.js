@@ -106,6 +106,7 @@ const availableSlotsSchema = new mongoose.Schema({
 })
  
 availableSlotsSchema.index({doctorId:1, slotDay:1,isArchived:1});
+availableSlotsSchema.index({slotKey:1, unique:true});
 
 
 const appointmentSchema = new mongoose.Schema({

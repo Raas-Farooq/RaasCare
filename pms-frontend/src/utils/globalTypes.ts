@@ -1,4 +1,18 @@
+import {z} from 'zod';
+
 type Status = "available" | "booked" | "completed" | "cancelled"
+
+export const LoginSchema = z.object({
+    email: z.string()
+        .email('You should enter a valid Email'),
+    password: z.string()
+        .min(6, "password must contains atleast 8 characters")
+    // .regex(/[0-9]/,'Password should contains atleast one number')
+    // .regex(/[A-Z]/, 'Password should contains atleast one UpperCase letter')
+    // .regex(/[!@#$%&*]/, 'Password should contains atleast one Special Case Letter')
+})
+type LoginSubmitProps = z.infer<typeof LoginSchema>
+
 
 export interface TimeSlots {
     slotTime: string,
@@ -66,4 +80,4 @@ export interface DoctorProfileType {
 }
 
 
-export{type AllDoctorInterface, type BookedSlotsType}
+export{type AllDoctorInterface, type BookedSlotsType, type LoginSubmitProps}

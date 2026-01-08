@@ -160,7 +160,7 @@ const generateSlotsForDoctor = async (doctor) => {
                 const existingSlot = existingKeys.has(slotKey);
                 
                 if (!existingSlot) {
-                    console.log("not existing slot Time", slotTime)
+
                     // Slot doesn't exist - create new one
                     bulkOps.push({
                         insertOne: {
@@ -191,10 +191,10 @@ const generateSlotsForDoctor = async (doctor) => {
 
     // Insert only new slots
     if (bulkOps.length > 0) {
-        console.log("one bulkOps ", bulkOps[0].insertOne.document)
+        
         try {
-            const result = await AvailableSlots.bulkWrite(bulkOps, { ordered: false });
-            console.log("result: after creating slots", result)
+            await AvailableSlots.bulkWrite(bulkOps, { ordered: false });
+      
         } catch (error) {
             if (error.code === 11000) {
                 console.log(`Some duplicates detected for Dr. ${doctor.username}, continuing...`);
@@ -503,7 +503,7 @@ const runDailySlotMaintenance = async () => {
                      }
             }
         );
-        console.log(`Marked ${completedResult.modifiedCount} past appointments as completed`);
+        
 
         // 2. Clean up expired available slots (not booked)
         // const cleanupResult = await AvailableSlots.deleteMany({
@@ -519,8 +519,8 @@ const runDailySlotMaintenance = async () => {
         console.log('✅ Daily slot maintenance completed');
         
     } catch (error) {
-        console.error('❌ Daily slot maintenance failed:', error);
-        // Don't throw - this is a maintenance function
+        console.error('Daily slot maintenance failed:', error);
+       
     }
 };
 
@@ -528,37 +528,8 @@ const runDailySlotMaintenance = async () => {
 
 export { runDailySlotMaintenance, generateNewDoctorSlots, generateAllSlotsStartUp, getDoctorsAndAverageSalary, updateSlotStatus, bookSlot, getDoctorAvailableDays, getDoctorSlots }
 
-// 2️⃣ The REAL problem: your unique index
-// Your index:
-// availableSlotsSchema.index(
-//   { doctorId: 1, slotDate: 1, patientId: 1 },
-//   { unique: true }
-// );
-
-// Why this is dangerous ❌
-
-// patientId is null for all unbooked slots
-
-// MongoDB allows only ONE document with:
-
-// doctorId = X
-// slotDate = Y
-// patientId = null
 
 
-// That means:
 
-// 👉 If you try to insert two unbooked slots for the same doctor + same slotDate, MongoDB treats them as duplicates even if slotTime is different.
-
-// Example:
-// 9:00–9:30  (patientId: null)
-// 9:30–10:00 (patientId: null)
-
-
-// Both share:
-
-// doctorId: X
-// slotDate.startDate: same day
-// patientId: null
-
-// you know what i didn't get this concept fully of how unique index is preventing data to be added inside mongodb? can you explain it with any other easy examples as well
+// package.jso
+// this is the folder structure of my app:
